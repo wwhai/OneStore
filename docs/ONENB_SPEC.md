@@ -155,12 +155,11 @@ exports 的 value 为 text 内偏移。
 ```
 加载前逐项强制检查：`ram_required` ≤ 库内存池剩余；`permissions` 全部在授权列表内；`arch` 与本机匹配——**所有失败都发生在执行第一条指令之前**。
 
-当前 OneAPI ABI 为 2，OneNB 文件布局版本仍为 1；ABI 不匹配的库必须拒绝，
-ABI 1 库须重新编译、打包。x86-64 OneNB 使用 ELF System V 调用约定，导出函数、
+当前 OneAPI ABI 为 2，OneNB 文件布局版本为 1；ABI 不匹配的库必须拒绝。
+x86-64 OneNB 使用 ELF System V 调用约定，导出函数、
 OneAPI 函数指针及库回调均使用 `ONENB_CALL`；Windows x64 宿主需要支持该调用约定
 的编译器，否则必须拒绝执行。Xtensa 和 RISC-V 使用各自的原生调用约定。
-新增的 x86-64 `ABS64` 类型不改变文件字节布局；较旧的 ABI 2 读取器可能拒绝
-包含此类型的库。`R_X86_64_32S` 无法安全映射到 `ABS32`，打包器必须拒绝。
+支持 x86-64 `ABS64` 重定位。`R_X86_64_32S` 无法安全映射到 `ABS32`，打包器必须拒绝。
 
 当前实现按加载器实例统计池，默认 64 KiB，可通过 `native_pool_bytes` 覆盖。
 每库预留 `ram_required + heap_quota`；`mem_Nk` 为 N KiB，只有 `mem` 时为 8 KiB，

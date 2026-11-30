@@ -47,11 +47,11 @@ ESP32 应用商店的开发中实现，包含共享 C 核心、Lua 5.3 运行时
 - ESP32 PAL 使用 FATFS + wear levelling；设备组件编译与模拟器相同的商店 UI。无屏宿主示例提供串口 CLI 和 Lua 运行时；[离线屏幕示例](examples/offline_lcd_demo/)针对指定 SPI 屏接线，已在一块 ESP32-S3 板上运行。通用显示驱动、HOME 实体按键和真实 ADC 仍需集成或验证。
 - 安装/升级使用校验后的事务日志，启动时恢复未完成的替换并保留应用数据；文件系统本身损坏或写入未落盘时无法保证恢复。索引、详情和包 manifest 使用流式解析，详情与 manifest 上限均为 32 KiB。50 应用的 mock PAL 测试中，连续刷新超过 60 KB 的签名索引峰值为 15,266 字节，获取约 28 KB 的签名详情峰值为 17,752 字节，处理约 32 KB 的包 manifest 峰值为 16,672 字节；SDL PAL 上的 50 应用签名安装测试峰值为 16,656 字节。这些数字只统计经 PAL 分配的内存，不含任务栈、网络/文件系统和并发操作，不能证明完整的 40 KB 指标。不要将当前版本用于生产设备。
 - 应用列表通过 `os_get_state` 获取数量，再逐项调用 `os_get_app(index, &app)` 获取副本；需要一致快照时应禁止并发刷新。不得并发调用 `os_deinit`。
-- 契约变更及兼容影响见下方 **Contract Impact**。
-
 ## Windows 模拟器
 
 需要 CMake、Ninja、C99 编译器、SDL2 和 Python。以下示例使用本机 MSYS2 MinGW 和 Espressif 的 CMake；其他安装路径请相应调整：
+
+Windows 使用 SDL2 2.24 或更新版本时，模拟器会按显示器 DPI 渲染，避免系统再次模糊缩放；底层画面仍为 320×240 像素。显式设置的 `SDL_WINDOWS_DPI_SCALING` 环境变量优先。
 
 ```powershell
 py -3.11 -m venv .venv
@@ -159,12 +159,3 @@ $env:ONESTORE_WSL_DISTRO = 'Ubuntu-24.04' # 按本机发行版调整
 ```
 
 Windows 的 x86-64 测试默认使用 WSL 内的 ELF GCC；Linux 使用 `cc`。也可在任意平台通过 `ONESTORE_X86_ELF_CC` 指定 ELF 编译器，并通过 `ONESTORE_X86_ELF_CC_ARGS` 指定额外参数，例如 Zig 的 `cc -target x86_64-linux-gnu -fno-sanitize=undefined`。将 ESP32、ESP32-S3 Xtensa 和 RISC-V 编译器及对应链接器加入 PATH 后，测试会比较实际 ELF 重定位与 GNU 链接结果。
-
-## Contract Impact
-
-- 本次示例新增 PAL 回调 `adc_read_mv(int *millivolts, bool *simulated)` 和宿主配置函数 `os_pal_esp32_configure_adc(int gpio)`；SDL/ESP32 两端已实现，自定义 PAL 应重新编译并提供该回调，否则 Lua ADC 返回不支持。新增 Lua `os.adc.read()`、`os.ui.set_pos()` 与标签 `monospace` 选项；ADC 使用 manifest 既有自由字符串权限中的 `adc`。未修改 manifest/index/detail 结构、`os_store.h`、OneNB 布局、OneAPI 白名单或 ABI 版本；已有应用及 OneNB 无需重新打包，新 ADC 示例需要本次运行时。宿主、测试及应用/集成文档已同步。
-- `os_state_t.apps` 已移除，应用列表改用 `os_get_app`。`os_config_t.stop`、`os_stop`、`os_deinit`、`os_rt_stop` 和 `os_rt_destroy` 返回错误码；`os_config_t.launch` 返回 `OS_ERR_BUSY` 表示启动失败但资源仍存活，商店会保留该应用并在卸载、更新或关闭前重试停止。
-- 自定义 PAL 在使用签名仓库时须同时提供 `ed25519_verify` 和 `ed25519_verify_stream`；原生任务生命周期需要 `task_create_tracked`、`task_request_stop`、`task_stop_requested`、`task_join`，并须复用默认 PAL 的 `thread_context_get/set`。映像装载还需 `mem_write_exec`；x86-64 可提供 `mem_alloc_exec_near` 使代码靠近数据，不可安全重定位时会拒绝加载。SDL 和 ESP32 实现已同步；ESP32 硬件及 IDF 5.x 行为未验证。
-- `os_rt_unregister_module` 现在返回错误码；注销后先前保留的 Lua 闭包会失效。所有加载、调用、轮询和卸载须在同一运行时任务串行执行。
-- 按第 5、6 章冻结声明，OneNB 文件布局版本仍为 1，但 OneAPI ABI 已升级为 2：新增架构指令重定位、Lua 栈 API 和协作式停止查询，并明确 x86-64 ELF 使用 System V 调用约定；`one_lua_module_t.func`、OneAPI 函数指针以及任务和 HTTP 回调使用 `ONENB_CALL`。ABI 1 的库必须重新编译、打包；仓库只有测试用原生库源码，无法枚举外部分发库。新增 x86-64 `ABS64` 重定位（类型 11），旧的 ABI 2 读取器可能拒绝使用它的库。Windows x64 的编译器不支持 System V 调用约定时必须拒绝执行；Windows MinGW Lua 使用非 SEH setjmp，Windows Clang 的可变参数桥接不受支持。`R_X86_64_32S` 不能安全表示为 `ABS32`，打包器会明确拒绝。
-- 原生日志不支持宽字符和位置参数格式；原生硬件接口需由宿主提供。卸载使用协作式停止而非强杀，失败后资源保留以便重试。

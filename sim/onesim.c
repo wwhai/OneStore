@@ -1,5 +1,6 @@
 #include "store_ui.h"
 #include "input.h"
+#include "video.h"
 #include "os_pal_sdl.h"
 
 #include <SDL.h>
@@ -155,8 +156,7 @@ static int onesim_main(int argc, char **argv)
         fprintf(stderr, "Native public key must be a 32-byte Ed25519 public key.\n");
         return 2;
     }
-    SDL_SetMainReady();
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER) != 0) {
+    if (onesim_video_init() != 0) {
         fprintf(stderr, "SDL initialization failed: %s\n", SDL_GetError());
         return 1;
     }

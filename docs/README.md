@@ -26,7 +26,7 @@
 | [项目结构、里程碑与路线图](PROJECT_PLAN.md) | [11. 目录结构与命名规范](PROJECT_PLAN.md#11-目录结构与命名规范)、[12. 里程碑与验收标准](PROJECT_PLAN.md#12-里程碑与验收标准)、[13. 跨平台路线图](PROJECT_PLAN.md#13-跨平台路线图) | 规划目录、验收标准和跨平台路线 |
 | [原始 LLM 辅助开发提示词](AI_PROMPTS.md) | [14. LLM 辅助开发提示词包](AI_PROMPTS.md#14-llm-辅助开发提示词包) | 初始阶段的开发提示词，供追溯设计时参考 |
 
-原设计第 5、6 章对 OneNB 和 OneAPI 的冻结声明仍适用。当前声明见 [onenb.h](../core/include/onenb.h)，符号与权限见 [one_api_whitelist.json](../tools/one_api_whitelist.json)；ABI 和兼容影响见 [README 的 Contract Impact](../README.md#contract-impact)。
+当前 OneNB API 与 ABI 声明见 [onenb.h](../core/include/onenb.h) 和 [OneNB 格式规范](ONENB_SPEC.md)；OneAPI 符号与权限见 [one_api_whitelist.json](../tools/one_api_whitelist.json)。
 
 ## 实用指南
 
