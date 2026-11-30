@@ -1,0 +1,19 @@
+{
+  "id": "demo-climb",
+  "name": "Climb 100",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "game",
+  "type": "game",
+  "summary": "Jump up to the 100th floor",
+  "description": "上100层小游戏。角色自动弹跳，左右方向键或屏幕按钮移动，落在平台上继续向上。掉出画面失败，登上第100层获胜。确认键或 Restart 按钮重新开始。",
+  "whats_new": "Initial example",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": [],
+  "created": 1796029200,
+  "updated": 1796029200,
+  "assets": {"icon": "icon.bin"}
+}

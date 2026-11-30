@@ -1,0 +1,32 @@
+menu "OneStore example"
+    config ONESTORE_REPO_URL
+        string "Repository URL"
+        default "https://example.invalid"
+    config ONESTORE_REPO_KEY_HEX
+        string "Ed25519 repository public key (64 hex characters)"
+        default ""
+    config ONESTORE_ALLOW_UNSIGNED
+        bool "Allow unsigned development repository"
+        default n
+    config ONESTORE_NATIVE_KEY_HEX
+        string "Ed25519 native library public key (64 hex characters)"
+        default ""
+    config ONESTORE_ALLOW_UNSIGNED_NATIVE
+        bool "Allow unsigned native libraries (development only)"
+        default n
+    config ONESTORE_NATIVE_POOL_BYTES
+        int "Native library memory pool bytes (0 = default)"
+        range 0 2147483647
+        default 65536
+    config ONESTORE_FORMAT_STORE
+        bool "Format store partition if mounting fails (erases its contents)"
+        default n
+    config ONESTORE_ADC_GPIO
+        int "ADC1 input GPIO (-1 disables voltage sampling)"
+        range -1 48
+        default -1
+        help
+            Choose an unused ADC1-capable input for your chip and board.
+            The PAL uses calibrated 12 dB attenuation (11 dB in older IDF).
+            ADC1 must not be owned by another driver during a sample.
+endmenu

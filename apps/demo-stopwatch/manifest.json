@@ -1,0 +1,19 @@
+{
+  "id": "demo-stopwatch",
+  "name": "Stopwatch",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "tools",
+  "type": "app",
+  "summary": "Start, pause and reset",
+  "description": "简单秒表。点击按钮或按确认键开始、暂停，按下方向键复位。显示分钟、秒和毫秒。",
+  "whats_new": "Initial example",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": [],
+  "created": 1796029200,
+  "updated": 1796029200,
+  "assets": {"icon": "icon.bin"}
+}

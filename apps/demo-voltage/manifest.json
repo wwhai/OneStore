@@ -1,0 +1,19 @@
+{
+  "id": "demo-voltage",
+  "name": "ADC Voltage",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "sensor",
+  "type": "app",
+  "summary": "Read voltage every 5 seconds",
+  "description": "启动五秒后首次采样，之后每五秒显示并输出模拟输入电压。ESP32 使用宿主配置的 ADC1 引脚与校准结果；未配置或读取失败会明确报错。PC 使用标有 SIM 的固定模拟电压，不代表真实测量。",
+  "whats_new": "Initial example",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": ["adc"],
+  "created": 1796029200,
+  "updated": 1796029200,
+  "assets": {"icon": "icon.bin"}
+}

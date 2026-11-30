@@ -1,0 +1,19 @@
+{
+  "id": "demo-serial-text",
+  "name": "Serial Text",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "demo",
+  "type": "app",
+  "summary": "Print a line every second",
+  "description": "每秒向宿主串口日志输出一行文本。默认附普通演示文本；将自己的 UTF-8 文本放入应用数据目录 text.txt 后重新启动。播放完毕停止，确认键或按钮重播。不附带歌曲歌词。",
+  "whats_new": "Initial example",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": [],
+  "created": 1796029200,
+  "updated": 1796029200,
+  "assets": {"icon": "icon.bin"}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "native_probe",
+  "version": "1.0.0",
+  "uuid": "f24beac4-7f6b-4b13-8799-6ec222550f75",
+  "abi": 2,
+  "permissions": [],
+  "ram_required": 6144,
+  "provides_lua": []
+}

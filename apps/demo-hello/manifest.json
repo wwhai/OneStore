@@ -1,0 +1,19 @@
+{
+  "id": "demo-hello",
+  "name": "Hello OneStore",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "demo",
+  "type": "app",
+  "summary": "Lua 生命周期示例",
+  "description": "演示标签、按钮、定时器和应用数据。",
+  "whats_new": "第一个版本",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": [],
+  "created": 1735689600,
+  "updated": 1735689600,
+  "assets": {"icon": "icon.bin"}
+}

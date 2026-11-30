@@ -1,0 +1,19 @@
+{
+  "id": "demo-snake",
+  "name": "Snake",
+  "version": "1.0.0",
+  "build": 1,
+  "category": "game",
+  "type": "game",
+  "summary": "Eat food and avoid collisions",
+  "description": "16×10 格贪吃蛇小游戏。方向键或屏幕按钮转向，星号是食物。吃到食物加分，撞墙或撞到身体失败；填满棋盘获胜。确认键或 Reset 按钮重新开始。",
+  "whats_new": "Initial example",
+  "publisher": {"id": "onestore", "name": "OneStore"},
+  "size": 0,
+  "min_sdk": "1.0.0",
+  "arch": ["xtensa", "riscv32", "x86_64"],
+  "permissions": [],
+  "created": 1796029200,
+  "updated": 1796029200,
+  "assets": {"icon": "icon.bin"}
+}
