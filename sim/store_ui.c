@@ -145,7 +145,7 @@ static void onesim_card(onesim_store_ui_t *ui, lv_obj_t *list, const char *id,
 {
     onesim_card_t *card;
     lv_obj_t *button, *label;
-    char text[OS_NAME_SIZE + 32];
+    char text[OS_SUMMARY_SIZE + 32];
     if (ui->card_count >= OS_MAX_APPS) return;
     card = &ui->cards[ui->card_count++];
     card->ui = ui;
@@ -157,18 +157,22 @@ static void onesim_card(onesim_store_ui_t *ui, lv_obj_t *list, const char *id,
     lv_obj_set_size(button, 143, 59);
     lv_obj_set_style_pad_all(button, 5, 0);
     lv_obj_add_event_cb(button, onesim_open_card, LV_EVENT_CLICKED, card);
-    snprintf(text, sizeof(text), "%s%s%s", info != NULL ? info->name : id,
-             info != NULL && info->publisher_verified ? " [V]" : "",
-             installed ? " [已安装]" : "");
     label = lv_label_create(button);
     if (label != NULL) {
-        lv_obj_set_width(label, 133);
+        lv_obj_set_size(label, 133, lv_font_get_line_height(
+            lv_obj_get_style_text_font(label, LV_PART_MAIN)));
         lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
-        lv_label_set_text(label, text);
+        lv_label_set_text(label, info != NULL ? info->name : id);
     }
-    if (info != NULL) {
-        label = onesim_label(button, info->summary, 0, 22, 132);
-        if (label != NULL) lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
+    snprintf(text, sizeof(text), "%s%s%s",
+             info != NULL && info->publisher_verified ? "[V] " : "",
+             installed ? "[已安装] " : "",
+             info != NULL ? info->summary : "");
+    label = onesim_label(button, text, 0, 22, 132);
+    if (label != NULL) {
+        lv_obj_set_height(label, lv_font_get_line_height(
+            lv_obj_get_style_text_font(label, LV_PART_MAIN)));
+        lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
     }
 }
 

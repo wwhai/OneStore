@@ -288,7 +288,9 @@ int main(int argc, char **argv)
     CHECK(click(ui, "Hello OneStore", true) == 0);
     CHECK(click(ui, "安装", false) == 0);
     CHECK(click(ui, "确认", false) == 0);
-    CHECK(wait_button(ui, "Hello OneStore [已安装]", true) != NULL);
+    CHECK(wait_button(ui, "Hello OneStore", true) != NULL);
+    CHECK(has_label(find_button(lv_scr_act(), "Hello OneStore", true),
+                    "\xe5\xb7\xb2\xe5\xae\x89\xe8\xa3\x85"));
     CHECK(click(ui, "Hello OneStore", true) == 0);
     CHECK(labels_have_glyphs(lv_scr_act()));
     CHECK(click(ui, "运行", false) == 0);
